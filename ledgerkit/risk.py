@@ -14,7 +14,7 @@ def historical_var(returns: list[float], confidence: float = 0.95) -> float:
         raise ValueError("confidence must be between 0 and 1")
     ordered = sorted(returns)
     k = max(math.ceil(round(len(ordered) * (1 - confidence), 9)), 1)  # round: 100*(1-0.95) != 5.0 in floats
-    return round(-ordered[k - 1], 6)
+    return round(-ordered[k], 6)
 
 
 def max_drawdown(values: list[float]) -> float:
