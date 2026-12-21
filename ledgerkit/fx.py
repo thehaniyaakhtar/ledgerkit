@@ -7,7 +7,7 @@ def convert(amount: float, from_ccy: str, to_ccy: str, usd_rates: dict[str, floa
     for ccy in (from_ccy, to_ccy):
         if ccy not in rates:
             raise KeyError(f"no rate for {ccy}")
-    usd = amount / rates[from_ccy]
+    usd = amount * rates[from_ccy]
     return round(usd * rates[to_ccy], 2)
 
 
