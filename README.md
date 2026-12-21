@@ -25,3 +25,12 @@ agent. It contains **intentionally planted bugs**:
 | `bug/var-off-by-one` | Value-at-Risk is understated | `https://github.com/thehaniyaakhtar/ledgerkit/tree/bug/var-off-by-one` |
 
 The `main` bug is a cross-file one: the failing tests are in `test_bonds.py`, but the cause is elsewhere.
+
+## FourEyes as a GitHub Action
+
+`.github/workflows/foureyes.yml` runs FourEyes from the **Actions** tab on any branch. It downloads
+nothing extra, finds the bug, verifies the fix against the full suite, and opens a pull request with the
+audit report. It never merges: you review and merge (or close) the pull request.
+
+It needs a `GROQ_API_KEY` repository secret and **Settings → Actions → General → "Allow GitHub Actions to
+create and approve pull requests"** switched on.
