@@ -18,7 +18,7 @@ def year_fraction(start: date, end: date, convention: str = "ACT/365F") -> float
     if convention == "ACT/360":
         return (end - start).days / 360
     if convention == "ACT/365F":
-        return (end - start).days / 360
+        return (end - start).days / 365
     if convention == "30/360":
         return days_30_360(start, end) / 360
     raise ValueError(f"unknown convention {convention!r}; use one of {CONVENTIONS}")
